@@ -1,0 +1,187 @@
+{
+  "pkg_no": "PK01347055",
+  "title": null,
+  "panorama_count": 18,
+  "panoramas": [
+    {
+      "index": 0,
+      "file": "pano_01.jpg",
+      "room": "其他G",
+      "position": [
+        -2.71779,
+        0.0585726,
+        -3.0924
+      ]
+    },
+    {
+      "index": 1,
+      "file": "pano_02.jpg",
+      "room": "其他G",
+      "position": [
+        -4.44902,
+        0.0505216,
+        -2.70833
+      ]
+    },
+    {
+      "index": 2,
+      "file": "pano_03.jpg",
+      "room": "其他D",
+      "position": [
+        -4.29875,
+        0.0481352,
+        -0.314542
+      ]
+    },
+    {
+      "index": 3,
+      "file": "pano_04.jpg",
+      "room": "其他G",
+      "position": [
+        -1.54071,
+        0.0574695,
+        -2.39685
+      ]
+    },
+    {
+      "index": 4,
+      "file": "pano_05.jpg",
+      "room": "其他H",
+      "position": [
+        1.18106,
+        -0.230996,
+        -3.18512
+      ]
+    },
+    {
+      "index": 5,
+      "file": "pano_06.jpg",
+      "room": "其他H",
+      "position": [
+        3.30839,
+        -0.209812,
+        -2.79514
+      ]
+    },
+    {
+      "index": 6,
+      "file": "pano_07.jpg",
+      "room": "阳台",
+      "position": [
+        5.51528,
+        -0.1832,
+        -2.06232
+      ]
+    },
+    {
+      "index": 7,
+      "file": "pano_08.jpg",
+      "room": "其他E",
+      "position": [
+        -0.381922,
+        0.0713902,
+        0.155119
+      ]
+    },
+    {
+      "index": 8,
+      "file": "pano_09.jpg",
+      "room": "其他E",
+      "position": [
+        -0.993415,
+        0.0782364,
+        0.201006
+      ]
+    },
+    {
+      "index": 9,
+      "file": "pano_10.jpg",
+      "room": "其他C",
+      "position": [
+        -2.42266,
+        -0.224893,
+        0.198667
+      ]
+    },
+    {
+      "index": 10,
+      "file": "pano_11.jpg",
+      "room": "其他F",
+      "position": [
+        0.264125,
+        0.0843369,
+        1.1182
+      ]
+    },
+    {
+      "index": 11,
+      "file": "pano_12.jpg",
+      "room": "其他F",
+      "position": [
+        2.81549,
+        0.1274,
+        0.372668
+      ]
+    },
+    {
+      "index": 12,
+      "file": "pano_13.jpg",
+      "room": "其他B",
+      "position": [
+        -1.09933,
+        0.0653436,
+        1.68679
+      ]
+    },
+    {
+      "index": 13,
+      "file": "pano_14.jpg",
+      "room": "其他B",
+      "position": [
+        -3.45394,
+        0.0962036,
+        2.33437
+      ]
+    },
+    {
+      "index": 14,
+      "file": "pano_15.jpg",
+      "room": "其他A",
+      "position": [
+        0.255458,
+        0.0714057,
+        2.12961
+      ]
+    },
+    {
+      "index": 15,
+      "file": "pano_16.jpg",
+      "room": "其他A",
+      "position": [
+        2.59851,
+        0.0843695,
+        3.46698
+      ]
+    },
+    {
+      "index": 16,
+      "file": "pano_17.jpg",
+      "room": "其他A",
+      "position": [
+        0.307646,
+        0.0878203,
+        3.25463
+      ]
+    },
+    {
+      "index": 17,
+      "file": "pano_18.jpg",
+      "room": "其他I",
+      "position": [
+        -0.58496,
+        -0.256688,
+        3.91614
+      ]
+    }
+  ]
+}

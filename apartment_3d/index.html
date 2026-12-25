@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Home Survey — PK 01347055</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="Interactive 3D home scan"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 2.5 36.5 11.6v16.8L20 37.5 3.5 28.4V11.6Z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          <path d="M3.5 11.6 20 20.8l16.5-9.2M20 20.8v16.7" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.6"/>
+          <path d="M12.5 25.8v-5.2l7.5-4.2 7.5 4.2v5.2" fill="none" stroke="#ff654d" stroke-width="1.4"/>
+          <path d="M12.5 21.2 20 16.4l7.5 4.8" fill="none" stroke="#4b8fff" stroke-width="1.4"/>
+        </svg>
+        <div class="brand-text">
+          <h1>Home Survey</h1>
+          <p>PK 01347055 / As-built scan</p>
+        </div>
+      </div>
+
+      <nav class="mode-switch" aria-label="View mode">
+        <button class="mode-btn is-active" data-mode="walk" type="button"><span class="num">01</span>Walk</button>
+        <button class="mode-btn" data-mode="orbit" type="button"><span class="num">02</span>Dollhouse</button>
+        <button class="mode-btn" data-mode="plan" type="button"><span class="num">03</span>Plan</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="btn-pano" id="open-pano" type="button" title="Open 360° panorama (P)">
+          <svg viewBox="0 0 22 22" aria-hidden="true" width="15" height="15">
+            <circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.4 2.6"/>
+            <path d="M14.6 14.6 18 18" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="11" cy="11" r="2.3" fill="none" stroke="currentColor" stroke-width="1.1"/>
+          </svg>
+          <span>360° Panorama</span>
+        </button>
+      </div>
+    </header>
+
+    <aside class="rail" aria-label="Panorama viewpoints">
+      <div class="rail-head">
+        <h2>Viewpoints</h2>
+        <span id="vp-count">18 / CAPTURES</span>
+      </div>
+      <div class="vp-list" id="viewpoint-list"></div>
+      <div class="rail-foot">
+        <span>Click point to teleport</span>
+        <span>[ ] cycle &nbsp; 1–9 jump</span>
+      </div>
+    </aside>
+
+    <section class="telemetry" aria-label="Position telemetry">
+      <div class="tele-block">
+        <span class="tele-label">Zone</span>
+        <span class="tele-value" id="tele-zone">—</span>
+      </div>
+      <div class="tele-block">
+        <span class="tele-label">Eye height</span>
+        <span class="tele-value" id="tele-eye">—</span>
+      </div>
+      <div class="tele-block">
+        <span class="tele-label">X / Z</span>
+        <span class="tele-value" id="tele-pos">—</span>
+      </div>
+    </section>
+
+    <aside class="minimap-panel" id="minimap-panel" aria-label="Floorplan minimap">
+      <div class="minimap-head">
+        <strong>Floorplate</strong>
+        <span>Ceiling removed</span>
+      </div>
+      <div class="minimap-frame" id="minimap-frame">
+        <img src="./assets/minimap.png" alt="Ceiling-removed apartment plan" draggable="false" />
+        <div class="map-pin" id="map-pin">
+          <span class="pin-wedge" id="pin-wedge"></span>
+          <span class="pin-dot"></span>
+        </div>
+      </div>
+      <div class="minimap-foot">
+        <span>Click plan to move</span>
+        <span id="map-mode">WALK</span>
+      </div>
+    </aside>
+
+    <div class="start-prompt" id="start-prompt" role="button" tabindex="0">
+      <span class="prompt-eyebrow">First-person survey</span>
+      <p>Click the view to capture the mouse, then walk with W A S D.</p>
+      <span class="prompt-sub">or drag to look around</span>
+    </div>
+
+    <div class="hintbar" aria-live="polite">
+      <span class="hint-mode" id="hint-mode">WALK</span>
+      <span class="hint-text" id="hint-text">Click view to capture mouse · W A S D walk · Shift run · Drag to look</span>
+    </div>
+
+    <div class="crosshair" aria-hidden="true"></div>
+
+    <div class="pano-modal" id="pano-modal" hidden>
+      <div class="pano-frame" role="dialog" aria-modal="true" aria-label="360 panorama viewer">
+        <header class="pano-head">
+          <div>
+            <span class="pano-kicker">Equirectangular capture</span>
+            <h3><span id="pano-count">01 / 18</span><span class="sep">·</span><span id="pano-room">Zone G</span></h3>
+          </div>
+          <button class="pano-close" id="pano-close" type="button">Close <span>ESC</span></button>
+        </header>
+        <div class="pano-stage">
+          <canvas id="pano-canvas" aria-label="360 degree panorama"></canvas>
+          <div class="pano-loading" id="pano-loading">Loading panorama…</div>
+          <div class="pano-caption">Drag to look · Wheel to zoom · ← / → switch capture</div>
+          <button class="pano-nav prev" id="pano-prev" type="button" aria-label="Previous panorama">‹</button>
+          <button class="pano-nav next" id="pano-next" type="button" aria-label="Next panorama">›</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="loading-screen" id="loading">
+      <div class="loading-inner">
+        <span class="loading-kicker">Site 01347055 / 3D scan</span>
+        <h1>Home<br/>Survey</h1>
+        <p class="loading-sub">Loading photogrammetry mesh and texture set</p>
+        <div class="load-bar"><span id="load-fill"></span></div>
+        <div class="load-meta">
+          <span id="load-status">Initialising</span>
+          <span id="load-pct">0%</span>
+        </div>
+        <p class="loading-note" id="loading-note" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

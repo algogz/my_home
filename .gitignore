@@ -1,0 +1,77 @@
+# macOS and other OS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.diskdb
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node tooling
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.webpack/
+.parcel-cache/
+
+# Local configuration, secrets and environment files
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs, temporary files and backups
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.blend1
+*.blend2
+.cache/
+tmp/
+temp/
+
+# Build output / generated artifacts
+dist/
+build/
+out/
+coverage/
+
+# Generated self-contained VR gallery (rebuild with build_gallery.py)
+vr_360_PK01347055/index.html
+
+# Local visual test artifacts
+screenshots/
+*.har
