@@ -69,9 +69,6 @@ build/
 out/
 coverage/
 
-# Generated self-contained VR gallery (rebuild with build_gallery.py)
-vr_360_PK01347055/index.html
-
 # Local visual test artifacts
 screenshots/
 *.har
